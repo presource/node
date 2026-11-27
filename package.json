@@ -1,0 +1,36 @@
+{
+    "name": "@presource/node",
+    "version": "1.0.2",
+    "description": "This library for building with nodejs. It is design to be purely CLI",
+    "type": "module",
+    "main": "src/index.ts",
+    "module": "src/index.ts",
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "default": "./src/index.ts"
+        }
+    },
+    "types": "src/index.ts",
+    "files": [
+        "src"
+    ],
+    "publishConfig": {
+        "access": "public",
+        "registry": "https://registry.npmjs.org"
+    },
+    "scripts": {
+        "test": "vitest run --coverage",
+        "typecheck": "tsc --noEmit",
+        "release": "vite-node ../../../scripts/publish-safe.ts"
+    },
+    "peerDependencies": {
+        "@presource/core": "*"
+    },
+    "author": "NQQT",
+    "license": "ISC",
+    "devDependencies": {
+        "@vitest/coverage-v8": "^4.1.12",
+        "vitest": "^4.1.12"
+    }
+}

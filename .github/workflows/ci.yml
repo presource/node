@@ -1,0 +1,32 @@
+# Runs the package's test suite on every push.
+#
+# No lockfile is committed, so `npm install` rather than `npm ci`.
+# The package publishes its TypeScript sources (main/types/exports ->
+# src/index.ts): there is no build step, only the vitest run.
+# `@presource/core` is a peer dependency — npm installs it from the public
+# registry as part of `npm install`, which is what src/network/port.ts needs.
+# The test environment is plain node (vitest default): the package is purely
+# CLI, so no jsdom/happy-dom package is required here.
+
+name: CI
+
+on:
+    push:
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v5
+
+            - name: Setup Node
+              uses: actions/setup-node@v5
+              with:
+                  node-version: 24
+
+            - name: Install dependencies
+              run: npm install
+
+            - name: Test
+              run: npm test
